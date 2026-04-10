@@ -1,7 +1,1 @@
-Algorithm (Prefix & Suffix Product)
-The algorithm calculates the final product by splitting it into two parts: the product of all elements to the left (Prefix) and the product of all elements to the right (Suffix).
-Initialize: Create an output array res of the same length as nums.
-Prefix Pass:Set res[0] = 1.Iterate from i = 1 to n-1, setting res[i] = res[i-1] * nums[i-1].
-Each index now holds the product of all elements to its left.Suffix Pass:Use a variable suffix initialized to 1.
-Iterate backward from i = n-1 down to 0.Multiply res[i] by the current suffix.Update suffix by multiplying it with nums[i].
-Result: The res array now contains the total product except for the element at each index.
+Sorting: The input array must be sorted first to bring identical elements together.Backtracking: A recursive approach is used to explore every possible subset by building paths branch by branch.Pruning (Duplicate Handling): During the iteration, the condition if (i > start && nums[i] == nums[i-1]) is used to skip the current number if it is identical to the one before it at the same recursion depth.Unique Subsets: By skipping duplicates, the algorithm ensures that each combination is generated only once, even if the input has repeating numbers.Path Management: A temporary array tracks the current subset, adding an element before a recursive call and removing it (backtracking) after the call returns.
